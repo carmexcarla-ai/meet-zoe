@@ -141,96 +141,90 @@
       </div>
     </section>
 
-    <!-- ===== 3. Meet Zoe en clair ===== -->
+    <!-- ===== 3. Vous conduisez / Vous n'avez pas de voiture ===== -->
     <section class="section" id="concept">
       <div class="wrap">
-        <p class="eyebrow">Meet Zoe en clair</p>
-        <h2>Un covoiturage réservé au monde du soin.</h2>
-        <p class="section__intro">Prises de poste très tôt, nuits, week-ends, lieux de stage éloignés : les transports en commun ne suivent pas toujours. Sur Meet Zoe, l'un conduit, les autres montent, et chacun arrive à l'heure.</p>
+        <div class="profils" id="fonctionnalites">
 
-        <div class="scenario">
-          <p class="scenario__label">Un exemple</p>
-          <article class="scenario__carte">
-            <span class="avatar">CL</span>
-            <h3>Camille, étudiante infirmière</h3>
-            <p>En stage au centre hospitalier d'Évreux, prise de poste à 6&nbsp;h&nbsp;45. Elle habite Vernon et n'a pas de voiture. Aucun bus n'arrive assez tôt.</p>
-            <span class="tag">Cherche un trajet</span>
-          </article>
-          <div class="scenario__lien" aria-hidden="true"><span>94&nbsp;%</span><small>compatible</small></div>
-          <article class="scenario__carte">
-            <span class="avatar avatar--vert">TR</span>
-            <h3>Thomas, aide-soignant</h3>
-            <p>Il fait Vernon → Évreux du lundi au vendredi pour sa prise de poste, seul dans sa voiture, avec deux places libres. Il arrive à 6&nbsp;h&nbsp;40.</p>
-            <span class="tag tag--ok">Propose un trajet</span>
-          </article>
-          <p class="scenario__fin"><b>Meet Zoe les met en relation.</b> Camille demande une place, Thomas accepte, ils s'organisent par message et partagent la route pendant le stage de Camille.</p>
-          <p class="scenario__fin scenario__aide">Le pourcentage indique à quel point deux trajets vont ensemble : même destination, arrivée à l'heure, peu de détour pour le conducteur.</p>
-        </div>
-
-        <div class="fonctions" id="fonctionnalites">
-
-          <article class="fonction">
-            <div class="telephone" aria-hidden="true">
-              <div class="telephone__ecran">
-                <p class="telephone__barre"><span>meet <b>zoe</b></span>Proposer</p>
-                <div class="mock">
-                  <div class="mock__ligne"><b>Vernon</b><span>→</span><b>Centre hospitalier, Évreux</b></div>
-                  <div class="result__tags">
-                    <span class="tag">Lun → Ven</span><span class="tag">Arrivée 6&nbsp;h&nbsp;40</span><span class="tag">2 places</span><span class="tag">Détour max. 10 km</span>
-                  </div>
-                  <span class="mock__bouton">Publier le trajet</span>
-                </div>
-              </div>
-            </div>
-            <h3>Vous conduisez&nbsp;: proposez votre trajet</h3>
-            <p>Une fois votre permis vérifié, indiquez votre départ, votre établissement, vos jours, vos heures d'arrivée et de retour, et le détour que vous acceptez. Vous recevez les demandes de place et vous choisissez de les accepter ou non.</p>
+          <article class="card profil">
+            <p class="eyebrow">Vous conduisez</p>
+            <h2 class="profil__titre">Vous allez déjà au travail ou en stage en voiture</h2>
+            <ul class="puces">
+              <li>Vous proposez les places libres d'un trajet que vous faites de toute façon pour aller au travail ou en stage.</li>
+              <li>Avant de publier votre premier trajet, vous envoyez votre permis de conduire et une pièce d'identité. Notre équipe les examine, puis supprime les fichiers.</li>
+              <li>Vous choisissez qui monte avec vous&nbsp;: vous acceptez ou refusez chaque demande.</li>
+              <li>Vous pouvez modifier, mettre en pause ou supprimer un trajet. Les membres qui ont une demande ou une place sont prévenus.</li>
+              <li>Vos passagers peuvent participer aux frais du trajet (carburant, péage). Vous ne devez faire aucun bénéfice&nbsp;: vous payez, vous aussi, votre part.</li>
+            </ul>
+            <a class="btn btn--ghost" href="connexion.html?je=conducteur#inscription">Je propose un trajet</a>
           </article>
 
-          <article class="fonction">
-            <div class="telephone" aria-hidden="true">
-              <div class="telephone__ecran">
-                <p class="telephone__barre"><span>meet <b>zoe</b></span>Rechercher</p>
-                <div class="mock">
-                  <div class="mock__resultat">
-                    <div class="result__score" style="--p:94">94&nbsp;%</div>
-                    <div>
-                      <strong>Thomas R.</strong> <span class="badge badge--ok">Vérifié</span>
-                      <small>Aide-soignant · Vernon → Évreux</small>
-                      <div class="result__tags"><span class="tag tag--ok">Sur le chemin</span><span class="tag tag--ok">Arrivée 6&nbsp;h&nbsp;40</span></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <h3>Vous n'avez pas de voiture&nbsp;: trouvez un trajet</h3>
-            <p>Indiquez où vous allez et à quelle heure vous devez arriver. Meet Zoe classe les trajets du plus compatible au moins compatible. Vous demandez une place en un clic, puis vous échangez par message sur le site, sans donner votre numéro.</p>
+          <article class="card profil">
+            <p class="eyebrow">Vous n'avez pas de voiture</p>
+            <h2 class="profil__titre">Vous cherchez une place pour aller en stage ou au travail</h2>
+            <ul class="puces">
+              <li>Vous indiquez votre point de départ, votre destination, vos jours et vos horaires.</li>
+              <li>Aucun trajet ne convient&nbsp;? Enregistrez votre recherche&nbsp;: vous recevez une alerte quand un conducteur publie un trajet compatible. Les autres membres voient cette recherche (communes, jours, horaires), sans votre nom.</li>
+              <li>Vous demandez une place. Elle est à vous quand le conducteur accepte votre demande. Il peut encore annuler ensuite.</li>
+              <li>Vous réglez votre part des frais directement au conducteur, en dehors du site.</li>
+              <li>Votre adresse exacte n'est jamais affichée aux autres membres. Si vous l'avez saisie, le site la propose dans votre message de demande&nbsp;: vous pouvez l'effacer avant l'envoi. Seul ce conducteur la reçoit.</li>
+              <li>Prévoyez une autre solution, surtout pour le retour&nbsp;: un conducteur peut annuler.</li>
+            </ul>
+            <a class="btn btn--primary" href="connexion.html?je=passager#inscription">Je cherche un trajet</a>
           </article>
 
         </div>
       </div>
     </section>
 
-    <!-- ===== 4. Accès vérifié ===== -->
+    <!-- ===== 4. Accès et vérification des profils ===== -->
     <section class="section section--lav" id="acces">
       <div class="wrap">
-        <p class="eyebrow">Un réseau fermé et vérifié</p>
-        <h2>Trois façons d'entrer, une seule exigence&nbsp;: appartenir au secteur.</h2>
-        <p class="section__intro">Personne ne voit les trajets avant d'avoir été vérifié. Meet Zoe n'est pas ouvert au grand public, mais votre établissement n'a pas besoin d'être partenaire : un justificatif ou une invitation suffit.</p>
-        <div class="grid3">
-          <article class="card card--num">
-            <span class="num">1</span>
-            <h3>Code d'établissement</h3>
-            <p>Votre institut ou votre employeur partenaire vous remet un code. L'accès est immédiat.</p>
+        <h2 class="acces__titre">Un réseau fermé, réservé aux étudiants en santé et aux professionnels du soin</h2>
+        <p class="section__intro">Seules les personnes dont le profil est vérifié voient les trajets et les membres. Le grand public n'y a pas accès.</p>
+
+        <div class="acces">
+          <article class="card bloc bloc--large">
+            <h3>Qui peut s'inscrire</h3>
+            <ul class="puces puces--2">
+              <li>Étudiants en soins infirmiers et élèves aides-soignants.</li>
+              <li>Étudiants et élèves des autres formations sanitaires et médico-sociales.</li>
+              <li>Professionnels diplômés du soin et du médico-social (par exemple&nbsp;: infirmiers, aides-soignants).</li>
+              <li>Agents de soins, agents de service hospitalier (ASH) et personnels éducatifs.</li>
+            </ul>
           </article>
-          <article class="card card--num">
-            <span class="num">2</span>
-            <h3>Justificatif individuel</h3>
-            <p>Certificat de scolarité, carte professionnelle ou attestation d'employeur. Notre équipe le contrôle à la main, vous prévient par e-mail, puis efface le fichier.</p>
+
+          <article class="card bloc bloc--large">
+            <h3>Trois moyens de faire vérifier votre profil (un seul suffit)</h3>
+            <ol class="moyens">
+              <li><span class="num" aria-hidden="true">1</span><p><b>Un code d'établissement.</b> Votre institut de formation ou votre employeur, s'il est inscrit sur Meet Zoe, vous remet un code ou un QR code. Si le code est valable, votre profil est vérifié immédiatement.</p></li>
+              <li><span class="num" aria-hidden="true">2</span><p><b>Un justificatif.</b> Vous envoyez un certificat de scolarité, une carte professionnelle ou une attestation d'employeur. Notre équipe le contrôle elle-même, puis supprime le fichier. Vous recevez le résultat par e-mail.</p></li>
+              <li><span class="num" aria-hidden="true">3</span><p><b>L'invitation d'un membre.</b> Un membre vérifié, qui n'est pas lui-même entré par invitation, vous envoie un lien. Votre profil est vérifié immédiatement&nbsp;: Meet Zoe se fie à la personne qui vous invite.</p></li>
+            </ol>
+            <p class="bloc__phrase">Votre établissement ne vous a pas remis de code&nbsp;? Un justificatif ou l'invitation d'un membre suffit.</p>
           </article>
-          <article class="card card--num">
-            <span class="num">3</span>
-            <h3>Invitation d'un membre</h3>
-            <p>Un membre déjà vérifié vous invite et se porte garant de votre appartenance au secteur. L'accès est immédiat.</p>
+
+          <article class="card bloc bloc--conducteurs">
+            <h3>En plus, pour les conducteurs</h3>
+            <p>Avant de publier un trajet, vous envoyez votre permis de conduire et une pièce d'identité (carte d'identité, passeport ou titre de séjour). Notre équipe les examine, puis supprime les fichiers. Nous conservons le résultat (validé ou refusé), sa date, le type de pièce présenté et, en cas de refus, le motif.</p>
+          </article>
+
+          <article class="card bloc bloc--visible">
+            <h3>Ce que les autres membres voient de vous</h3>
+            <ul class="puces">
+              <li>Votre prénom et l'initiale de votre nom.</li>
+              <li>Votre situation et votre établissement, avec la mention «&nbsp;déclaré par le membre&nbsp;» s'il n'est pas confirmé par un code.</li>
+              <li>La façon dont votre profil a été vérifié et la date de votre inscription.</li>
+              <li>Le nombre de covoiturages acceptés auxquels vous avez pris part.</li>
+              <li>Si vous les avez renseignés&nbsp;: votre véhicule, quelques mots de présentation, votre photo.</li>
+              <li>Pour un conducteur&nbsp;: la mention «&nbsp;Permis et identité contrôlés&nbsp;», sa note et les avis de ses passagers.</li>
+            </ul>
+            <p class="bloc__phrase">Ils ne voient jamais votre nom complet, votre adresse e-mail ni vos documents.</p>
+          </article>
+
+          <article class="card bloc bloc--probleme">
+            <h3>En cas de problème</h3>
+            <p>Chaque membre peut signaler un autre membre depuis sa fiche. Notre équipe examine les signalements et peut suspendre un compte.</p>
           </article>
         </div>
       </div>
