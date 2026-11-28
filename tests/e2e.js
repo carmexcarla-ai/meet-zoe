@@ -622,7 +622,7 @@ const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     r = await bob.from('notifications').select('membre_id'); const maj = await bob.from('notifications').update({ titre: 'x' }).neq('titre', '');
     check('sécu: chacun ne lit que ses alertes et ne peut pas les modifier', r.data.length > 0 && r.data.every((n) => n.membre_id === idBob) && !!maj.error);
     r = await bob.rpc('notifier', { p_membre: idAlice, p_type: 'x', p_onglet: 'trajets', p_titre: 'faux' }); check('sécu: impossible de fabriquer une alerte pour un autre', !!r.error);
-    r = await anon.rpc('version_base'); check('version: la base annonce la version attendue par le site', r.data === 16 && await A.evaluate(() => Zoe.VERSION_BASE) === 16);
+    r = await anon.rpc('version_base'); check('version: la base annonce la version attendue par le site', r.data === 17 && await A.evaluate(() => Zoe.VERSION_BASE) === 17);
 
     // Compléments issus de la relecture
     r = await bob.from('profils').update({ prenom: 'Bobby' }).eq('id', idBob); check('sécu: nom verrouillé aussi après un contrôle sur justificatif', /justificatif ou votre pièce/.test((r.error || {}).message || ''), JSON.stringify(r.error));
@@ -664,6 +664,24 @@ const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
       await p.click('#verification [data-supprimer-compte]'); await repondre(p); await p.waitForURL('**/index.html');
       check('suppression de compte: possible avant la vérification', sql(`select count(*) from profils where email='${mail('Eve')}'`) === '0');
       await p.close();
+    }
+
+    {
+      // Justificatif envoyé, puis entrée par un code : le fichier ne doit pas rester stocké
+      const p = await inscrire('Ines'); await p.setInputFiles('#form-justificatif [name=fichier]', JUSTIF); await p.click('#form-justificatif [type=submit]');
+      await p.waitForSelector('#etat-verification:not([hidden])', { timeout: 10000 }); await p.waitForTimeout(1200);
+      const idInes = idDe('Ines'); const avant = sql(`select count(*) from storage.objects where bucket_id='justificatifs' and name like '${idInes}/%'`);
+      const code2 = (await adm.rpc('creer_code', { p_libelle: 'Essai', p_max: null, p_expire: null, p_etablissement: sql('select id from etablissements limit 1') })).data;
+      sql('update etablissements set quota = 50');
+      await p.fill('#form-code [name=code]', code2); await p.click('#form-code [type=submit]'); await p.waitForSelector('#espace:not([hidden])', { timeout: 15000 });
+      check('documents: un justificatif envoyé puis rendu inutile par un code est effacé', avant === '1' && sql(`select count(*) from storage.objects where bucket_id='justificatifs' and name like '${idInes}/%'`) === '0' && sql(`select coalesce(justificatif_path,'-') from profils where id='${idInes}'`) === '-', avant);
+      await p.close();
+      // Compte en attente suspendu : la base exige que son justificatif soit effacé
+      const q = await inscrire('Jade'); await q.setInputFiles('#form-justificatif [name=fichier]', JUSTIF); await q.click('#form-justificatif [type=submit]');
+      await q.waitForSelector('#etat-verification:not([hidden])', { timeout: 10000 }); await q.waitForTimeout(1200); const idJade = idDe('Jade');
+      r = await adm.rpc('admin_definir_statut', { p_membre: idJade, p_statut: 'suspendu', p_motif: 'Essai' });
+      check('documents: impossible de suspendre un compte en attente sans effacer son justificatif', /pas pu être effacé/.test((r.error || {}).message || ''), JSON.stringify(r.error));
+      await q.close();
     }
 
     // Préférence « pas d'e-mail »

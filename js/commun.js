@@ -21,7 +21,7 @@ const Zoe = (() => {
   };
   const VERIFICATIONS = { code: 'Vérifié par un code d\'établissement', justificatif: 'Vérifié sur justificatif', invitation: 'Invité par un membre vérifié', admin: 'Vérifié par l\'équipe Meet Zoe' };
   // Numéro attendu de la base de données (voir version_base() dans supabase/schema.sql).
-  const VERSION_BASE = 16;
+  const VERSION_BASE = 17;
   const STATUTS = { en_attente: 'En attente', verifie: 'Vérifié', refuse: 'Refusé', suspendu: 'Suspendu' };
   const RESERVATIONS = { contact: 'Discussion', demandee: 'En attente', acceptee: 'Acceptée', refusee: 'Refusée', annulee: 'Annulée' };
   const CONDUCTEUR = { non: 'Non conducteur', en_attente: 'Documents à contrôler', valide: 'Conducteur validé', refuse: 'Conducteur refusé' };

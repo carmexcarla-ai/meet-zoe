@@ -315,7 +315,7 @@ $$;
 
 -- Numéro de version de ce script : le site vérifie que la base est à jour.
 create or replace function public.version_base() returns integer
-language sql immutable as $$ select 16; $$;
+language sql immutable as $$ select 17; $$;
 
 create or replace function public.empreinte_email(p_email text) returns text
 language sql immutable as $$
@@ -436,7 +436,9 @@ begin
   end if;
 
   update codes_acces set utilisations = utilisations + 1 where id = v_code.id;
-  update profils set statut = 'verifie', methode_verif = 'code', etablissement_id = v_etab.id, verifie_le = now(), essais_code = 0
+  -- Un justificatif envoyé auparavant n'a plus d'utilité : son emplacement est oublié (le site efface le fichier).
+  update profils set statut = 'verifie', methode_verif = 'code', etablissement_id = v_etab.id, verifie_le = now(), essais_code = 0,
+    justificatif_path = null
   where id = v_profil.id;
   return jsonb_build_object('ok', true, 'etablissement', v_etab.nom);
 end;
@@ -485,7 +487,8 @@ begin
   end if;
 
   update invitations set utilise_par = v_profil.id, utilise_le = now() where id = v_inv.id;
-  update profils set statut = 'verifie', methode_verif = 'invitation', invite_par = v_inv.cree_par, verifie_le = now(), essais_code = 0
+  update profils set statut = 'verifie', methode_verif = 'invitation', invite_par = v_inv.cree_par, verifie_le = now(), essais_code = 0,
+    justificatif_path = null
   where id = v_profil.id;
   return jsonb_build_object('ok', true);
 end;
@@ -1444,7 +1447,7 @@ begin
   if p_statut not in ('en_attente','verifie','refuse','suspendu') then raise exception 'Statut inconnu.'; end if;
   if p_membre = auth.uid() then raise exception 'Vous ne pouvez pas modifier votre propre statut.'; end if;
   -- Le justificatif doit avoir été réellement effacé avant d'enregistrer la décision.
-  if p_statut in ('verifie','refuse') and exists (
+  if p_statut in ('verifie','refuse','suspendu') and exists (
        select 1 from storage.objects where bucket_id = 'justificatifs' and name like p_membre::text || '/%') then
     raise exception 'Le justificatif n''a pas pu être effacé. Réessayez dans un instant.';
   end if;
@@ -1452,7 +1455,7 @@ begin
     statut = p_statut,
     methode_verif = case when p_statut = 'verifie' then coalesce(methode_verif, 'admin') else methode_verif end,
     verifie_le = case when p_statut = 'verifie' then coalesce(verifie_le, now()) else verifie_le end,
-    justificatif_path = case when p_statut in ('verifie','refuse') then null else justificatif_path end,
+    justificatif_path = case when p_statut in ('verifie','refuse','suspendu') then null else justificatif_path end,
     motif_refus = case when p_statut in ('refuse','suspendu') then left(nullif(trim(p_motif), ''), 200) else null end
   where id = p_membre
   returning email into v_email;

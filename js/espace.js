@@ -67,12 +67,17 @@
       setTimeout(() => formulaire.requestSubmit(), 0);
     }
 
+    // Profil vérifié par un code ou une invitation : un justificatif envoyé avant n'a plus à être gardé.
+    // (S'il ne peut pas être effacé tout de suite, l'administration le retrouve dans « Fichiers à nettoyer ».)
+    const effacerJustificatif = async () => { try { await Zoe.viderDossier('justificatifs', moi.id); } catch (e) { console.error(e); } };
+
     $('#form-code').addEventListener('submit', (e) => {
       e.preventDefault();
       occupe(e.submitter, async () => {
         const reponse = await req(sb.rpc('utiliser_code', { p_code: e.target.code.value }));
         oublierAcces();
         if (!reponse.ok) throw new Error(reponse.message);
+        await effacerJustificatif();
         toast(`Bienvenue ! Vous êtes rattaché(e) à ${reponse.etablissement}.`);
         setTimeout(() => location.reload(), 900);
       });
@@ -84,6 +89,7 @@
         const reponse = await req(sb.rpc('utiliser_invitation', { p_code: e.target.code.value }));
         oublierAcces();
         if (!reponse.ok) throw new Error(reponse.message);
+        await effacerJustificatif();
         toast('Bienvenue dans la communauté !');
         setTimeout(() => location.reload(), 900);
       });

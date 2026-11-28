@@ -305,7 +305,7 @@
         }
         // Une fois la décision prise, le justificatif n'a plus à être conservé :
         // on l'efface d'abord, on vérifie, puis seulement on enregistre la décision.
-        const effacer = ['verifie', 'refuse'].includes(action);
+        const effacer = ['verifie', 'refuse', 'suspendu'].includes(action);
         if (effacer) await effacerFichiers('justificatifs', membre.id, 'L\'effacement du justificatif');
         await decider(sb.rpc('admin_definir_statut', { p_membre: membre.id, p_statut: action, p_motif: motif }));
         toast({ verifie: 'Membre vérifié.', refuse: 'Demande refusée.', suspendu: 'Membre suspendu.' }[action] + (effacer && membre.justificatif_path ? ' Justificatif effacé.' : ''));
@@ -562,6 +562,7 @@
       } else if (action === 'suspendre') {
         const motif = await demanderSuspension(carte.dataset.nom || 'ce membre');
         if (motif === null) return;
+        await effacerFichiers('justificatifs', carte.dataset.cible, 'L\'effacement du justificatif');
         await req(sb.rpc('admin_definir_statut', { p_membre: carte.dataset.cible, p_statut: 'suspendu', p_motif: motif }));
         toast('Membre suspendu.');
       } else {
