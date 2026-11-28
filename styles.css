@@ -1028,3 +1028,79 @@ label small { font-size: 1em; }
 [data-panneau="journal"] .liste { grid-template-columns: minmax(0, 1fr); }
 [data-panneau="journal"] .element { min-width: 0; max-width: 100%; }
 [data-panneau="journal"] .carte-form { margin-top: 14px; }
+
+/* =========================================================
+   Accueil : textes clairs (quatre étapes, deux profils,
+   accès et vérification, questions regroupées)
+   ========================================================= */
+/* Repères du haut de page : quatre libellés, deux par ligne */
+.reperes--4 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; max-width: 520px; }
+.reperes--4 li, .reperes--4 li:first-child { padding: 0; border: 0; }
+.reperes--4 li:last-child svg { stroke: var(--violet); }
+
+/* Listes à puces simples */
+.puces { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; align-content: start; }
+.puces li { position: relative; padding-left: 22px; color: var(--texte); font-size: .98rem; }
+.puces li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--violet); }
+.puces--2 { grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+
+/* Comment ça marche : quatre étapes, deux par ligne */
+.section--night .section__intro { color: inherit; }
+.steps--4 { grid-template-columns: 1fr 1fr; gap: 34px 48px; }
+.steps--4 p { font-size: .98rem; max-width: 58ch; }
+.steps--4 p + p { margin-top: 10px; }
+.steps--4 b { color: var(--blanc); }
+
+/* Encadré « Ce que Meet Zoe ne fait pas » */
+.limites { margin-top: 56px; background: var(--lavande); color: var(--texte); border-radius: var(--rayon); padding: 30px; }
+.section--night .limites h3 { color: var(--nuit); font-size: 1.25rem; margin-bottom: 18px; }
+.limites .coches { margin: 0; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+
+/* Vous conduisez / Vous n'avez pas de voiture */
+.profils { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.profil { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.profil .eyebrow { margin: 0; color: var(--violet); font-size: .875rem; }
+.section .profil__titre { font-size: clamp(1.35rem, 2.2vw, 1.7rem); max-width: none; }
+.profil .puces { flex: 1; }
+.profil .btn { margin-top: 6px; }
+
+/* Accès et vérification des profils */
+.section .acces__titre { max-width: 30ch; }
+.acces__titre + .section__intro { max-width: 72ch; }
+.acces { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.bloc > p, .moyens p { color: var(--texte); }
+.hero h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+.bloc h3 { margin: 0 0 16px; font-size: 1.2rem; }
+.bloc--large { grid-column: 1 / -1; }
+.bloc--conducteurs { grid-column: 1; }
+.bloc--visible { grid-column: 2; grid-row: span 2; }
+.bloc--probleme { grid-column: 1; }
+.moyens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.moyens li { display: grid; gap: 12px; align-content: start; }
+.moyens b { color: var(--nuit); }
+.card .bloc__phrase { margin-top: 20px; color: var(--nuit); font-weight: 600; }
+
+/* Questions fréquentes regroupées */
+.faq__groupe h3 { margin-bottom: 14px; font-size: 1.2rem; }
+
+@media (max-width: 940px) {
+  .steps--4 { grid-template-columns: 1fr 1fr; gap: 28px 30px; }
+  .profils, .acces { grid-template-columns: 1fr; }
+  .acces { margin-top: 30px; gap: 14px; }
+  .bloc--large, .bloc--conducteurs, .bloc--visible, .bloc--probleme { grid-column: auto; grid-row: auto; }
+  .moyens { grid-template-columns: 1fr; gap: 18px; }
+  .moyens li { grid-template-columns: 44px 1fr; align-items: start; }
+  .limites { margin-top: 40px; padding: 24px 22px; }
+}
+@media (max-width: 720px) {
+  .steps--4 { grid-template-columns: 1fr; gap: 0; }
+  .steps--4 li { padding: 20px 0; }
+  .puces--2, .limites .coches { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .profil .btn { width: 100%; }
+  .reperes--4 li:first-child { grid-column: 1 / -1; }
+}
+
+/* Repères du haut de page sur téléphone : le dernier prend toute la largeur, comme le premier. */
+@media (max-width: 560px) { .reperes--4 li:last-child { grid-column: 1 / -1; } }
